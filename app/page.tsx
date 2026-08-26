@@ -41,6 +41,24 @@ const PARTICLES = Array.from({ length: 28 }, (_, i) => ({
 }));
 
 function AnimatedBackground() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none"
+        style={{ position: "fixed", inset: 0, zIndex: 0, overflow: "hidden" }}
+      >
+        <div className="noise-overlay" />
+      </div>
+    );
+  }
+
   return (
     <div
       aria-hidden="true"
