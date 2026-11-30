@@ -12,6 +12,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 1,
         },
 
+        {
+            url: `${baseUrl}/custom-builds`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+
         // Services
         {
             url: `${baseUrl}/services/web-development`,
@@ -40,19 +47,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
         // Projects (Case Studies)
         {
-            url: `${baseUrl}/projects/credibility-engine`,
+            url: `${baseUrl}/projects/suncity`,
             lastModified: new Date(),
             changeFrequency: 'monthly',
             priority: 0.7,
         },
         {
             url: `${baseUrl}/projects/pharmacy-system`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.7,
-        },
-        {
-            url: `${baseUrl}/projects/triage-bot`,
             lastModified: new Date(),
             changeFrequency: 'monthly',
             priority: 0.7,

@@ -341,7 +341,7 @@ function SubpageNav() {
         >
           <div className="flex items-center gap-3">
             <Link
-              href="/#work"
+              href="/custom-builds#work"
               className="flex items-center gap-2 text-white/60 hover:text-white transition-colors duration-200 text-sm font-medium group/back"
             >
               <ArrowLeft
@@ -1159,7 +1159,7 @@ export default function PharmacySystemPage() {
                   <ArrowUpRight size={18} />
                 </button>
                 <Link
-                  href="/#work"
+                  href="/custom-builds#work"
                   className="btn-secondary text-sm"
                 >
                   View All Work
@@ -1200,7 +1200,7 @@ export default function PharmacySystemPage() {
             </div>
             <div className="flex items-center gap-5">
               <Link
-                href="/#work"
+                href="/custom-builds#work"
                 className="text-xs transition-colors duration-200 flex items-center gap-1"
                 style={{ color: "var(--text-muted)" }}
                 onMouseEnter={(e) =>

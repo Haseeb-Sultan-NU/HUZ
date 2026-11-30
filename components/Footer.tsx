@@ -26,17 +26,17 @@ const LinkedinIcon = ({ size = 16 }: { size?: number }) => (
 );
 
 const SERVICES_LINKS = [
-  { name: "Web Development", href: "/#services" },
-  { name: "AI Automation", href: "/#services" },
-  { name: "Data & Analytics", href: "/#services" },
-  { name: "Software Integration", href: "/#services" },
-  { name: "UI/UX Design", href: "/#services" },
+  { name: "Web Development", href: "/services/web-development" },
+  { name: "AI Automation", href: "/services/ai-automation" },
+  { name: "Data & Analytics", href: "/services/data-analytics" },
+  { name: "Software Integration", href: "/services/software-integration" },
+  { name: "UI/UX Design", href: "/custom-builds#services" },
 ];
 
 const AGENCY_LINKS = [
-  { name: "About Us", href: "/#about" },
-  { name: "Engineering Process", href: "/#process" },
-  { name: "Case Studies", href: "/#work" },
+  { name: "Why HUZ", href: "/custom-builds#about" },
+  { name: "Engineering Process", href: "/custom-builds#process" },
+  { name: "Our work", href: "/custom-builds#work" },
   { name: "Contact", href: "#" }, // Managed by onClick handler now
 ];
 
@@ -112,7 +112,7 @@ export default function Footer() {
 
             {/* Column 2: Capabilities */}
             <div className="flex flex-col gap-4">
-              <h4 className="text-white font-bold text-sm tracking-wide">Services</h4>
+              <h2 className="text-white font-bold text-sm tracking-wide">Services</h2>
               <ul className="flex flex-col gap-3">
                 {SERVICES_LINKS.map((link) => (
                   <li key={link.name}>
@@ -124,7 +124,7 @@ export default function Footer() {
 
             {/* Column 3: Company */}
             <div className="flex flex-col gap-4">
-              <h4 className="text-white font-bold text-sm tracking-wide">Agency</h4>
+              <h2 className="text-white font-bold text-sm tracking-wide">Agency</h2>
               <ul className="flex flex-col gap-3">
                 {AGENCY_LINKS.map((link) => (
                   <li key={link.name}>
@@ -140,7 +140,7 @@ export default function Footer() {
 
             {/* Column 4: Legal & Resources */}
             <div className="flex flex-col gap-4">
-              <h4 className="text-white font-bold text-sm tracking-wide">Compliance</h4>
+              <h2 className="text-white font-bold text-sm tracking-wide">Compliance</h2>
               <ul className="flex flex-col gap-3">
                 {COMPLIANCE_LINKS.map((link) => (
                   <li key={link.name}>

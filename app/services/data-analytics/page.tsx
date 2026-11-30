@@ -540,7 +540,7 @@ export default function DataAnalyticsPage() {
                     Get a Dashboard Quote
                     <ArrowRight size={18} />
                   </MagneticButton>
-                  <a href="/#services" className="btn-secondary text-sm">
+                  <a href="/custom-builds#services" className="btn-secondary text-sm">
                     View All Services
                   </a>
                 </motion.div>
