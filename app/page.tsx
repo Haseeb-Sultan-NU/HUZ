@@ -17,6 +17,7 @@ import FeaturedWork from "@/components/FeaturedWork";
 import WhyHuz from "@/components/WhyHuz";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
+import WebsiteShowcase from "@/components/WebsiteShowcase";
 
 
 
@@ -452,6 +453,39 @@ export default function Home() {
 
         {/* ── PROCESS TIMELINE ────────────────────────────────────────────── */}
         <ProcessTimeline />
+
+        {/* ── WEBSITE SHOWCASE ────────────────────────────────────────── */}
+        <section className="relative py-24">
+          <WebsiteShowcase />
+
+          {/* CTA beneath the showcase */}
+          <div className="flex justify-center mt-12">
+            <Link
+              href="/projects/suncity"
+              className="group relative inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full text-sm font-semibold tracking-wide text-white/90 transition-all duration-300 hover:text-white hover:scale-[1.03] active:scale-[0.98]"
+              style={{
+                background: "rgba(255,255,255,0.03)",
+                border: "1px solid rgba(255,255,255,0.10)",
+                backdropFilter: "blur(12px)",
+                WebkitBackdropFilter: "blur(12px)",
+                boxShadow: "0 0 0 0 rgba(99,91,255,0), 0 4px 24px rgba(0,0,0,0.3)",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "rgba(99,91,255,0.12)";
+                e.currentTarget.style.borderColor = "rgba(99,91,255,0.35)";
+                e.currentTarget.style.boxShadow = "0 0 24px rgba(99,91,255,0.2), 0 8px 32px rgba(0,0,0,0.4)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "rgba(255,255,255,0.03)";
+                e.currentTarget.style.borderColor = "rgba(255,255,255,0.10)";
+                e.currentTarget.style.boxShadow = "0 0 0 0 rgba(99,91,255,0), 0 4px 24px rgba(0,0,0,0.3)";
+              }}
+            >
+              Read Full Case Study
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </section>
 
         {/* ── FEATURED WORK / CASE STUDIES ────────────────────────────────── */}
         <FeaturedWork />
