@@ -78,7 +78,7 @@ export default function Footer() {
                   width={32}
                 />
                 <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                  HUZ<span className="text-[#635BFF]">.</span>
+                  HUZ<span className="text-[#918BFF]">.</span>
                 </span>
               </Link>
               <p className="text-white/70 text-sm leading-relaxed max-w-sm">
@@ -86,7 +86,7 @@ export default function Footer() {
               </p>
               <a 
                 href="mailto:info@huzsolutions.com" 
-                className="block mt-6 mb-4 text-sm font-medium text-text-secondary hover:text-[#635BFF] transition-colors"
+                className="block mt-6 mb-4 text-sm font-medium text-text-secondary hover:text-[#918BFF] transition-colors"
               >
                 info@huzsolutions.com
               </a>
@@ -101,7 +101,7 @@ export default function Footer() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-white/50 hover:text-white transition-colors duration-300"
+                    className="text-white/60 hover:text-white transition-colors duration-300"
                     aria-label={label}
                   >
                     <Icon size={18} />

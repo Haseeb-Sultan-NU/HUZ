@@ -111,7 +111,7 @@ export default function ServicesSection() {
           >
             Fewer bottlenecks.
             <br />
-            <span className="text-[#635BFF]">Infinite scalability.</span>
+            <span className="text-[#918BFF]">Infinite scalability.</span>
           </h2>
           <p className="text-base md:text-lg max-w-xl text-white/70">
             We engineer bespoke digital systems that eliminate repetitive manual labor. Fast web apps to acquire users, and intelligent AI workflows to handle the rest.
@@ -204,7 +204,7 @@ export default function ServicesSection() {
                   border: "1px solid rgba(99, 91, 255, 0.3)",
                 }}
               >
-                <Globe size={24} className="text-[#635BFF]" />
+                <Globe size={24} className="text-[#918BFF]" />
               </div>
               <ServiceBadge label="FLAGSHIP" accent="#635BFF" />
             </div>
@@ -222,7 +222,7 @@ export default function ServicesSection() {
                 </p>
               </div>
 
-              <a href="/services/web-development" className="flex items-center gap-1 text-sm font-semibold text-[#635BFF] transition-transform duration-200 group-hover:translate-x-1 shrink-0">
+              <a href="/services/web-development" className="flex items-center gap-1 text-sm font-semibold text-[#918BFF] transition-transform duration-200 group-hover:translate-x-1 shrink-0">
                 <span>Explore Web Dev</span>
                 <ArrowUpRight size={16} />
               </a>
@@ -311,7 +311,7 @@ export default function ServicesSection() {
                   border: "1px solid rgba(99, 91, 255, 0.3)",
                 }}
               >
-                <Code2 size={24} className="text-[#635BFF]" />
+                <Code2 size={24} className="text-[#918BFF]" />
               </div>
               <ServiceBadge label="DEV" accent="#635BFF" />
             </div>
@@ -328,7 +328,7 @@ export default function ServicesSection() {
                 </p>
               </div>
 
-              <a href="/services/software-integration" className="flex items-center gap-1 text-sm font-semibold text-[#635BFF] transition-transform duration-200 group-hover:translate-x-1">
+              <a href="/services/software-integration" className="flex items-center gap-1 text-sm font-semibold text-[#918BFF] transition-transform duration-200 group-hover:translate-x-1">
                 <span>Explore Integration</span>
                 <ArrowUpRight size={16} />
               </a>

@@ -22,7 +22,7 @@ const config: Config = {
         text: {
           primary: "#FAFAF8",
           secondary: "#A0A0A0",
-          muted: "#606060",
+          muted: "#8F8F8F",
         },
       },
       fontFamily: {

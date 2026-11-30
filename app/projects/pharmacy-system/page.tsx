@@ -150,7 +150,7 @@ const ARCHITECTURE_CARDS = [
     span: "md:col-span-1",
   },
   {
-    icon: <ShieldCheck size={24} className="text-[#635BFF]" />,
+    icon: <ShieldCheck size={24} className="text-[#918BFF]" />,
     badge: "SECURITY",
     badgeColor: "#635BFF",
     title: "Cryptographic JWT & RBAC",
@@ -364,7 +364,7 @@ function SubpageNav() {
                 width={32}
               />
               <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                HUZ<span className="text-[#635BFF]">.</span>
+                HUZ<span className="text-[#918BFF]">.</span>
               </span>
             </Link>
           </div>
@@ -747,7 +747,7 @@ export default function PharmacySystemPage() {
       <PageBackground />
       <SubpageNav />
 
-      <main>
+      <main id="main-content">
         {/* ══════════════════════════════════════════════════════════════════════ */}
         {/* HEADER — Category Badges + Gradient Title + Tagline                  */}
         {/* ══════════════════════════════════════════════════════════════════════ */}
@@ -1191,7 +1191,7 @@ export default function PharmacySystemPage() {
                   width={32}
                 />
                 <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                  HUZ<span className="text-[#635BFF]">.</span>
+                  HUZ<span className="text-[#918BFF]">.</span>
                 </span>
               </Link>
               <span className="text-xs" style={{ color: "var(--text-muted)" }}>

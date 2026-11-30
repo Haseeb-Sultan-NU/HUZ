@@ -341,7 +341,7 @@ function SubpageNav() {
                 width={32}
               />
               <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                HUZ<span className="text-[#635BFF]">.</span>
+                HUZ<span className="text-[#918BFF]">.</span>
               </span>
             </Link>
           </div>
@@ -527,7 +527,7 @@ function AIPipelineVisual() {
                 1.2s ago
               </span>
             </div>
-            <p className="text-xs text-white/50 leading-relaxed mb-3">
+            <p className="text-xs text-white/60 leading-relaxed mb-3">
               &quot;I&apos;ve been charged three times for the same subscription renewal. This
               is the second time I&apos;m writing about this. I need an immediate refund
               or I&apos;m escalating to my bank.&quot;
@@ -722,7 +722,7 @@ export default function TriageBotPage() {
       <PageBackground />
       <SubpageNav />
 
-      <main>
+      <main id="main-content">
         {/* ══════════════════════════════════════════════════════════════════════ */}
         {/* HEADER                                                               */}
         {/* ══════════════════════════════════════════════════════════════════════ */}
@@ -1163,7 +1163,7 @@ export default function TriageBotPage() {
                   width={32}
                 />
                 <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                  HUZ<span className="text-[#635BFF]">.</span>
+                  HUZ<span className="text-[#918BFF]">.</span>
                 </span>
               </Link>
               <span className="text-xs" style={{ color: "var(--text-muted)" }}>

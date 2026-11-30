@@ -64,7 +64,7 @@ function FAQItem({ item, isOpen, onClick }: { item: (typeof FAQS)[number]; isOpe
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.3, ease: "easeInOut" }}
-          className="flex-shrink-0 text-[#635BFF]"
+          className="flex-shrink-0 text-[#918BFF]"
         >
           {isOpen ? <Minus size={20} /> : <Plus size={20} />}
         </motion.div>

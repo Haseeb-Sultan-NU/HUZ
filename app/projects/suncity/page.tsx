@@ -152,9 +152,9 @@ const ARCHITECTURE_CARDS = [
     span: "md:col-span-1",
   },
   {
-    icon: <MousePointerClick size={24} className="text-[#635BFF]" />,
+    icon: <MousePointerClick size={24} className="text-[#918BFF]" />,
     badge: "CONVERSION",
-    badgeColor: "#635BFF",
+    badgeColor: "#918BFF",
     title: "Conversion-Optimized Funnel",
     body: "The contact pipeline was designed with behavioral intent mapping. Strategically placed CTAs with micro-interactions guide visitors from awareness to action. Every form field, button placement, and social-proof element was A/B tested and refined to maximize qualified lead throughput without aggressive pop-ups.",
     span: "md:col-span-1",
@@ -366,7 +366,7 @@ function SubpageNav() {
                 width={32}
               />
               <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                HUZ<span className="text-[#635BFF]">.</span>
+                HUZ<span className="text-[#918BFF]">.</span>
               </span>
             </Link>
           </div>
@@ -453,7 +453,7 @@ export default function SunCityPage() {
       <PageBackground />
       <SubpageNav />
 
-      <main>
+      <main id="main-content">
         {/* ══════════════════════════════════════════════════════════════════════ */}
         {/* HEADER — Category Badges + Gradient Title + Tagline                  */}
         {/* ══════════════════════════════════════════════════════════════════════ */}
@@ -922,7 +922,7 @@ export default function SunCityPage() {
                   width={32}
                 />
                 <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                  HUZ<span className="text-[#635BFF]">.</span>
+                  HUZ<span className="text-[#918BFF]">.</span>
                 </span>
               </Link>
               <span className="text-xs" style={{ color: "var(--text-muted)" }}>

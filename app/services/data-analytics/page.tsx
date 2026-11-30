@@ -104,7 +104,7 @@ function MagneticButton({
   const springY = useSpring(y, { stiffness: 350, damping: 20, mass: 0.5 });
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (!ref.current) return;
+    if (!ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = ref.current.getBoundingClientRect();
     x.set((e.clientX - (rect.left + rect.width / 2)) * 0.35);
     y.set((e.clientY - (rect.top + rect.height / 2)) * 0.35);
@@ -367,7 +367,7 @@ function SubpageNav({ onLaunchProject }: { onLaunchProject: () => void }) {
                 width={32}
               />
               <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                HUZ<span className="text-[#635BFF]">.</span>
+                HUZ<span className="text-[#918BFF]">.</span>
               </span>
             </Link>
           </div>
@@ -405,7 +405,7 @@ export default function DataAnalyticsPage() {
       <PageBackground />
       <SubpageNav onLaunchProject={openDrawer} />
 
-      <main>
+      <main id="main-content">
         {/* ════════════════════════════════════════════════════════════════════ */}
         {/* HERO — "Dashboard" framed hero                                     */}
         {/* ════════════════════════════════════════════════════════════════════ */}
@@ -627,7 +627,7 @@ export default function DataAnalyticsPage() {
 
               {/* Bottom right */}
               <MasonryCard
-                icon={<TrendingUp size={24} className="text-[#635BFF]" />}
+                icon={<TrendingUp size={24} className="text-[#918BFF]" />}
                 badge="INTELLIGENCE"
                 badgeColor="#635BFF"
                 title="Predictive Insights"
@@ -863,7 +863,7 @@ export default function DataAnalyticsPage() {
                   width={32}
                 />
                 <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                  HUZ<span className="text-[#635BFF]">.</span>
+                  HUZ<span className="text-[#918BFF]">.</span>
                 </span>
               </Link>
               <span className="text-xs" style={{ color: "var(--text-muted)" }}>

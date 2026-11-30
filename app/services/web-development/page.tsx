@@ -111,7 +111,7 @@ function MagneticButton({
   const springY = useSpring(y, { stiffness: 350, damping: 20, mass: 0.5 });
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (!ref.current) return;
+    if (!ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = ref.current.getBoundingClientRect();
     x.set((e.clientX - (rect.left + rect.width / 2)) * 0.35);
     y.set((e.clientY - (rect.top + rect.height / 2)) * 0.35);
@@ -511,7 +511,7 @@ function SubpageNav({ onLaunchProject }: { onLaunchProject: () => void }) {
                 width={32}
               />
               <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                HUZ<span className="text-[#635BFF]">.</span>
+                HUZ<span className="text-[#918BFF]">.</span>
               </span>
             </Link>
           </div>
@@ -530,7 +530,7 @@ function SubpageNav({ onLaunchProject }: { onLaunchProject: () => void }) {
 // ─── Data ───────────────────────────────────────────────────────────────────────
 const TIMELINE_STEPS = [
   {
-    icon: <Smartphone size={20} className="text-[#635BFF]" />,
+    icon: <Smartphone size={20} className="text-[#918BFF]" />,
     title: "Mobile-First Design",
     description:
       "Flawless layout across phone, tablet, and desktop. Every site we build starts with mobile and scales up — because that's where your customers are.",
@@ -573,7 +573,7 @@ export default function WebDevelopmentPage() {
       <PageBackground />
       <SubpageNav onLaunchProject={openDrawer} />
 
-      <main>
+      <main id="main-content">
         {/* ════════════════════════════════════════════════════════════════════ */}
         {/* HERO — Left-Aligned with Floating UI on Right                      */}
         {/* ════════════════════════════════════════════════════════════════════ */}
@@ -1068,7 +1068,7 @@ export default function WebDevelopmentPage() {
                   width={32}
                 />
                 <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                  HUZ<span className="text-[#635BFF]">.</span>
+                  HUZ<span className="text-[#918BFF]">.</span>
                 </span>
               </Link>
               <span className="text-xs" style={{ color: "var(--text-muted)" }}>

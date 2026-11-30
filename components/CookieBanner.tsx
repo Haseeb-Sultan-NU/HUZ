@@ -38,6 +38,8 @@ export default function CookieBanner() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
+          role="region"
+          aria-label="Cookie consent"
           className="fixed bottom-0 left-0 right-0 z-[60]"
           style={{
             background: "rgba(17, 17, 17, 0.95)",
@@ -53,12 +55,12 @@ export default function CookieBanner() {
               <Link
                 href="/cookie-policy"
                 className="font-medium transition-colors duration-200 underline underline-offset-2"
-                style={{ color: "var(--accent)" }}
+                style={{ color: "var(--accent-text)" }}
                 onMouseEnter={(e) =>
                   (e.currentTarget.style.color = "#8b85ff")
                 }
                 onMouseLeave={(e) =>
-                  (e.currentTarget.style.color = "var(--accent)")
+                  (e.currentTarget.style.color = "var(--accent-text)")
                 }
               >
                 Read our Cookie Policy

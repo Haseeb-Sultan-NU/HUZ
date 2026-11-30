@@ -147,7 +147,7 @@ function AnimatedHeadline() {
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
       >
-        Stop doing <span className="text-[#635BFF]">manual work.</span>
+        Stop doing <span className="text-[#918BFF]">manual work.</span>
       </motion.span>
       <br className="hidden md:block" />
       <motion.span
@@ -156,7 +156,7 @@ function AnimatedHeadline() {
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         transition={{ duration: 0.65, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
       >
-        {" "}Start scaling your <span className="text-[#635BFF]">web presence.</span>
+        {" "}Start scaling your <span className="text-[#918BFF]">web presence.</span>
       </motion.span>
     </motion.h1>
   );
@@ -225,7 +225,7 @@ function HeroSection({ openDrawer }: { openDrawer: () => void }) {
                   transition={{ delay: 1.15 + i * 0.08, duration: 0.5 }}
                   className="flex flex-col gap-1"
                 >
-                  <span className="text-3xl font-bold tracking-tight" style={{ color: "var(--accent)" }}>
+                  <span className="text-3xl font-bold tracking-tight" style={{ color: "var(--accent-text)" }}>
                     {stat.value}
                   </span>
                   <span className="text-sm" style={{ color: "var(--text-muted)" }}>
@@ -262,7 +262,7 @@ function MagneticButton({
   const springY = useSpring(y, springConfig);
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (!ref.current) return;
+    if (!ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = ref.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -364,7 +364,7 @@ function Navbar({ onLaunchProject }: { onLaunchProject: () => void }) {
                 width={32}
               />
               <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                HUZ<span className="text-[#635BFF]">.</span>
+                HUZ<span className="text-[#918BFF]">.</span>
               </span>
             </Link>
 
@@ -441,7 +441,7 @@ export default function Home() {
       {/* Navbar */}
       <Navbar onLaunchProject={openDrawer} />
 
-      <main>
+      <main id="main-content">
         {/* ── HERO ──────────────────────────────────────────────────────────── */}
         <HeroSection openDrawer={openDrawer} />
 

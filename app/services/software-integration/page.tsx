@@ -108,7 +108,7 @@ function MagneticButton({
   const springY = useSpring(y, { stiffness: 350, damping: 20, mass: 0.5 });
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (!ref.current) return;
+    if (!ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = ref.current.getBoundingClientRect();
     x.set((e.clientX - (rect.left + rect.width / 2)) * 0.35);
     y.set((e.clientY - (rect.top + rect.height / 2)) * 0.35);
@@ -261,7 +261,7 @@ function SubpageNav({ onLaunchProject }: { onLaunchProject: () => void }) {
                 width={32}
               />
               <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                HUZ<span className="text-[#635BFF]">.</span>
+                HUZ<span className="text-[#918BFF]">.</span>
               </span>
             </Link>
           </div>
@@ -388,7 +388,7 @@ export default function SoftwareIntegrationPage() {
       <PageBackground />
       <SubpageNav onLaunchProject={openDrawer} />
 
-      <main>
+      <main id="main-content">
         {/* ════════════════════════════════════════════════════════════════════ */}
         {/* HERO — "Node Network" Hero Section                                 */}
         {/* ════════════════════════════════════════════════════════════════════ */}
@@ -580,15 +580,15 @@ export default function SoftwareIntegrationPage() {
                   className="mt-10 p-6 rounded-2xl border border-white/5 flex items-center justify-around"
                   style={{ background: "rgba(255,255,255,0.02)" }}
                 >
-                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/30">
+                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/60">
                     <Mail size={18} />
                   </div>
                   <div className="w-8 h-[1px] bg-red-500/40 border-b border-dashed border-red-500" />
-                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/30">
+                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/60">
                     <Database size={18} />
                   </div>
                   <div className="w-8 h-[1px] bg-red-500/40 border-b border-dashed border-red-500" />
-                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/30">
+                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/60">
                     <CreditCard size={18} />
                   </div>
                 </div>
@@ -775,7 +775,7 @@ export default function SoftwareIntegrationPage() {
                 index={0}
               />
               <UseCaseBlock
-                icon={<CreditCard size={28} className="text-[#635BFF]" />}
+                icon={<CreditCard size={28} className="text-[#918BFF]" />}
                 badge="FINANCE"
                 title="Payment & Accounting"
                 description="Connect Stripe, PayPal, or your payment gateway directly to your accounting software so every invoice is tracked automatically."
@@ -884,7 +884,7 @@ export default function SoftwareIntegrationPage() {
                   width={32}
                 />
                 <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                  HUZ<span className="text-[#635BFF]">.</span>
+                  HUZ<span className="text-[#918BFF]">.</span>
                 </span>
               </Link>
               <span className="text-xs" style={{ color: "var(--text-muted)" }}>

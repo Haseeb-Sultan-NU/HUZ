@@ -204,7 +204,7 @@ function SupportTerminalVisual() {
           <div className="w-[9px] h-[9px] rounded-full bg-[#ff5f57]" />
           <div className="w-[9px] h-[9px] rounded-full bg-[#febc2e]" />
           <div className="w-[9px] h-[9px] rounded-full bg-[#28c840]" />
-          <span className="ml-3 text-[9px] font-medium text-white/30 tracking-wide uppercase">
+          <span className="ml-3 text-[9px] font-medium text-white/60 tracking-wide uppercase">
             support-agent.ai
           </span>
         </div>
@@ -247,7 +247,7 @@ function SupportTerminalVisual() {
               animate={{ opacity: [1, 0.3, 1] }}
               transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut" }}
             />
-            <span className="text-[9px] font-mono text-[#635BFF]/70 tracking-wide">
+            <span className="text-[9px] font-mono text-[#918BFF]/70 tracking-wide">
               Analyzing...
             </span>
           </motion.div>
@@ -270,7 +270,7 @@ function SupportTerminalVisual() {
               times: [0, 0.25, 0.35, 0.42, 0.85, 0.92, 1],
             }}
           >
-            <p className="text-[10px] text-white/50 leading-relaxed mb-2">
+            <p className="text-[10px] text-white/60 leading-relaxed mb-2">
               Critical authentication failure detected.
             </p>
             {/* Routing tag */}

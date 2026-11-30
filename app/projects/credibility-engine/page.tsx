@@ -340,7 +340,7 @@ function SubpageNav() {
                 width={32}
               />
               <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                HUZ<span className="text-[#635BFF]">.</span>
+                HUZ<span className="text-[#918BFF]">.</span>
               </span>
             </Link>
           </div>
@@ -518,7 +518,7 @@ function MLClusterVisual() {
             <span className="text-[10px] font-bold text-[#f87171] tracking-wider uppercase">Misinformation Detected</span>
           </div>
           <span className="text-xs text-white/70 block">Cluster Alpha-9</span>
-          <span className="text-[10px] text-white/40 block mt-1">Confidence: 98.2%</span>
+          <span className="text-[10px] text-white/60 block mt-1">Confidence: 98.2%</span>
         </motion.div>
       </div>
 
@@ -620,7 +620,7 @@ export default function CredibilityEnginePage() {
       <PageBackground />
       <SubpageNav />
 
-      <main>
+      <main id="main-content">
         {/* ══════════════════════════════════════════════════════════════════════ */}
         {/* HEADER                                                               */}
         {/* ══════════════════════════════════════════════════════════════════════ */}
@@ -1058,7 +1058,7 @@ export default function CredibilityEnginePage() {
                   width={32}
                 />
                 <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                  HUZ<span className="text-[#635BFF]">.</span>
+                  HUZ<span className="text-[#918BFF]">.</span>
                 </span>
               </Link>
               <span className="text-xs" style={{ color: "var(--text-muted)" }}>

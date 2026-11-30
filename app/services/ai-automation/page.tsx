@@ -114,7 +114,7 @@ function MagneticButton({
   const springY = useSpring(y, springConfig);
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (!ref.current) return;
+    if (!ref.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = ref.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -291,7 +291,7 @@ function SubpageNav({ onLaunchProject }: { onLaunchProject: () => void }) {
                 width={32}
               />
               <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                HUZ<span className="text-[#635BFF]">.</span>
+                HUZ<span className="text-[#918BFF]">.</span>
               </span>
             </Link>
           </div>
@@ -323,7 +323,7 @@ const OFFERINGS = [
     accent: "#a78bfa",
   },
   {
-    icon: <BrainCircuit size={26} className="text-[#635BFF]" />,
+    icon: <BrainCircuit size={26} className="text-[#918BFF]" />,
     title: "Custom AI/ML Systems",
     description:
       "Standard software doesn't always fit. We build bespoke AI/ML systems tailored to your exact business data, helping you analyze trends, predict outcomes, and make smarter decisions instantly.",
@@ -365,7 +365,7 @@ export default function AIAutomationPage() {
       <PageBackground />
       <SubpageNav onLaunchProject={openDrawer} />
 
-      <main>
+      <main id="main-content">
         {/* ── HERO ──────────────────────────────────────────────────────────── */}
         <section
           className="relative z-10 pt-40 pb-24 md:pt-48 md:pb-32"
@@ -454,7 +454,7 @@ export default function AIAutomationPage() {
                     >
                       <span
                         className="text-3xl font-bold tracking-tight"
-                        style={{ color: "var(--accent)" }}
+                        style={{ color: "var(--accent-text)" }}
                       >
                         {stat.value}
                       </span>
@@ -722,7 +722,7 @@ export default function AIAutomationPage() {
                   width={32}
                 />
                 <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                  HUZ<span className="text-[#635BFF]">.</span>
+                  HUZ<span className="text-[#918BFF]">.</span>
                 </span>
               </Link>
               <span

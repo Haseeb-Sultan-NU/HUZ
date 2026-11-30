@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import CookieBanner from "@/components/CookieBanner";
 import AnalyticsWrapper from "@/components/AnalyticsWrapper";
+import MotionProvider from "@/components/MotionProvider";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -59,8 +60,13 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-bg-primary text-text-primary`}
       >
-        {children}
-        <CookieBanner />
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <MotionProvider>
+          {children}
+          <CookieBanner />
+        </MotionProvider>
         <AnalyticsWrapper />
       </body>
     </html>
