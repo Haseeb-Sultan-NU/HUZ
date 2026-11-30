@@ -60,7 +60,7 @@ function BentoBox({ children, className = "", colSpan = "", index }: BentoBoxPro
 // ─── Badge Component ──────────────────────────────────────────────────────────
 function ServiceBadge({
   label,
-  accent = "#635BFF",
+  accent = "#918BFF",
 }: {
   label: string;
   accent?: string;
@@ -206,7 +206,7 @@ export default function ServicesSection() {
               >
                 <Globe size={24} className="text-[#918BFF]" />
               </div>
-              <ServiceBadge label="FLAGSHIP" accent="#635BFF" />
+              <ServiceBadge label="FLAGSHIP" accent="#918BFF" />
             </div>
 
             {/* Bottom Content */}
@@ -313,7 +313,7 @@ export default function ServicesSection() {
               >
                 <Code2 size={24} className="text-[#918BFF]" />
               </div>
-              <ServiceBadge label="DEV" accent="#635BFF" />
+              <ServiceBadge label="DEV" accent="#918BFF" />
             </div>
 
             {/* Content */}

@@ -251,7 +251,7 @@ function CaseStudyCard({
           >
             <span
               className="block text-xl font-bold tracking-tight"
-              style={{ color: "#635BFF", lineHeight: 1.1 }}
+              style={{ color: "#918BFF", lineHeight: 1.1 }}
             >
               {study.stat}
             </span>
@@ -309,7 +309,7 @@ function CaseStudyCard({
             transform: isHovered ? "translateX(0)" : "translateX(-8px)",
           }}
         >
-          <span className="text-sm font-semibold" style={{ color: "#635BFF" }}>
+          <span className="text-sm font-semibold" style={{ color: "#918BFF" }}>
             View Deployment
           </span>
           <ArrowRight size={14} style={{ color: "#635BFF" }} />
