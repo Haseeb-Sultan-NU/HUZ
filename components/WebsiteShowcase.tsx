@@ -176,7 +176,12 @@ export default function WebsiteShowcase() {
                 display: none;
               }
             `}</style>
-            <div className="showcase-scroll overflow-y-auto h-full">
+            <div
+              className="showcase-scroll overflow-y-auto h-full"
+              tabIndex={0}
+              role="region"
+              aria-label="Scrollable preview of the Suncity website"
+            >
               <img
                 src="/suncity-full.png"
                 alt="Sun City website preview"

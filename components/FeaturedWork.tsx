@@ -9,33 +9,13 @@ import { Sparkles, ArrowRight } from "lucide-react";
 const CASE_STUDIES = [
   {
     href: "/projects/pharmacy-system",
-    tags: ["Full-Stack Systems", "Healthcare Infrastructure"],
-    headline: "Enterprise Pharmacy Operating System",
-    body: "Engineered a complete, production-ready management platform for a medical facility. We digitized their entire operational workflow, building secure, automated pipelines for complex inventory tracking, vendor management, and dynamic billing.",
-    stat: "100%",
-    statLabel: "End-to-End Operational Digitization",
+    tags: ["Full-Stack Build", "Healthcare"],
+    headline: "Pharmacy Management System",
+    body: "One system for a pharmacy's inventory, supplier orders and billing, replacing paper registers and scattered spreadsheets. Designed and built end to end by HUZ: database, backend and interface.",
+    stat: "3-in-1",
+    statLabel: "Inventory, suppliers and billing in one place",
     gradient: "linear-gradient(135deg, #0d1117 0%, #111827 40%, #0f0a1f 100%)",
     accentOrb: "radial-gradient(ellipse 60% 60% at 30% 70%, rgba(99,91,255,0.25) 0%, transparent 70%)",
-  },
-  {
-    href: "/projects/triage-bot",
-    tags: ["AI Automation", "NLP"],
-    headline: "Autonomous Support Routing Pipeline",
-    body: "Built an intelligent AI agent that reads, understands, and categorizes incoming customer support tickets in real-time. The system instantly routes urgent issues and drafts preliminary responses, drastically reducing manual triage time.",
-    stat: "Instant",
-    statLabel: "Ticket Triage",
-    gradient: "linear-gradient(135deg, #1a1030 0%, #0d1b2a 40%, #1b0a2e 100%)",
-    accentOrb: "radial-gradient(ellipse 50% 50% at 70% 30%, rgba(167,139,250,0.20) 0%, transparent 70%)",
-  },
-  {
-    href: "/projects/credibility-engine",
-    tags: ["Machine Learning", "Data Engineering"],
-    headline: "AI-Powered Credibility Engine",
-    body: "Developed an advanced machine learning pipeline designed to classify and combat digital misinformation at scale. By analyzing linguistic patterns across thousands of articles, the engine accurately clusters and flags unreliable data sources before they spread.",
-    stat: "Auto",
-    statLabel: "Automated Credibility Verification",
-    gradient: "linear-gradient(135deg, #0a1628 0%, #0d1117 40%, #0a0f1a 100%)",
-    accentOrb: "radial-gradient(ellipse 55% 55% at 50% 50%, rgba(99,91,255,0.18) 0%, transparent 70%)",
   },
 ];
 
@@ -168,260 +148,6 @@ function PharmacyDashboardVisual() {
   );
 }
 
-// ─── Visual 2: AI Support Terminal ──────────────────────────────────────────────
-// Glassmorphic terminal window with macOS traffic lights, a user message bubble,
-// an AI processing indicator, and a color-coded routing tag that pops in.
-function SupportTerminalVisual() {
-  return (
-    <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden flex items-center justify-center">
-      {/* Subtle radial glow behind terminal */}
-      <div
-        className="absolute"
-        style={{
-          width: "60%",
-          height: "60%",
-          left: "20%",
-          top: "20%",
-          background: "radial-gradient(circle, rgba(99,91,255,0.12) 0%, transparent 70%)",
-          filter: "blur(30px)",
-        }}
-      />
-
-      {/* Terminal window */}
-      <motion.div
-        className="relative w-[82%] max-w-[320px] rounded-xl overflow-hidden"
-        style={{
-          background: "rgba(10,10,10,0.80)",
-          backdropFilter: "blur(16px)",
-          border: "1px solid rgba(255,255,255,0.08)",
-          boxShadow: "0 24px 64px rgba(0,0,0,0.6), 0 0 32px rgba(99,91,255,0.06)",
-        }}
-        animate={{ y: [-4, 4, -4] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-      >
-        {/* ── Title bar with traffic lights ── */}
-        <div className="flex items-center gap-1.5 px-3.5 py-2.5 border-b border-white/[0.06]">
-          <div className="w-[9px] h-[9px] rounded-full bg-[#ff5f57]" />
-          <div className="w-[9px] h-[9px] rounded-full bg-[#febc2e]" />
-          <div className="w-[9px] h-[9px] rounded-full bg-[#28c840]" />
-          <span className="ml-3 text-[9px] font-medium text-white/30 tracking-wide uppercase">
-            support-agent.ai
-          </span>
-        </div>
-
-        {/* ── Terminal body ── */}
-        <div className="p-4 flex flex-col gap-3 min-h-[140px]">
-          {/* User message bubble */}
-          <motion.div
-            className="self-end max-w-[80%] rounded-xl rounded-br-sm px-3 py-2"
-            style={{
-              background: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(255,255,255,0.08)",
-            }}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-[10px] text-white/60 leading-relaxed">
-              Login page is broken and users cannot access their accounts.
-            </p>
-          </motion.div>
-
-          {/* AI Processing badge — slides in */}
-          <motion.div
-            className="flex items-center gap-1.5 self-start"
-            animate={{
-              opacity: [0, 0, 1, 1, 1, 1, 0],
-              x: [-12, -12, 0, 0, 0, 0, 0],
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut",
-              times: [0, 0.1, 0.18, 0.35, 0.45, 0.85, 1],
-            }}
-          >
-            {/* Pulsing dot */}
-            <motion.div
-              className="w-1.5 h-1.5 rounded-full bg-[#635BFF]"
-              animate={{ opacity: [1, 0.3, 1] }}
-              transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <span className="text-[9px] font-mono text-[#635BFF]/70 tracking-wide">
-              Analyzing...
-            </span>
-          </motion.div>
-
-          {/* AI Response — routing tag pops in */}
-          <motion.div
-            className="self-start max-w-[90%] rounded-xl rounded-bl-sm px-3 py-2"
-            style={{
-              background: "rgba(99,91,255,0.06)",
-              border: "1px solid rgba(99,91,255,0.15)",
-            }}
-            animate={{
-              opacity: [0, 0, 0, 1, 1, 1, 0],
-              y: [8, 8, 8, 0, 0, 0, 0],
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut",
-              times: [0, 0.25, 0.35, 0.42, 0.85, 0.92, 1],
-            }}
-          >
-            <p className="text-[10px] text-white/50 leading-relaxed mb-2">
-              Critical authentication failure detected.
-            </p>
-            {/* Routing tag */}
-            <motion.div
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-wider"
-              style={{
-                background: "rgba(99,91,255,0.15)",
-                border: "1px solid rgba(99,91,255,0.35)",
-                color: "#a78bfa",
-                boxShadow: "0 0 12px rgba(99,91,255,0.2)",
-              }}
-              animate={{
-                scale: [0, 0, 0, 1.15, 1, 1, 1],
-                opacity: [0, 0, 0, 1, 1, 1, 0],
-              }}
-              transition={{
-                duration: 6,
-                repeat: Infinity,
-                ease: "easeInOut",
-                times: [0, 0.3, 0.4, 0.47, 0.52, 0.88, 1],
-              }}
-            >
-              <div className="w-1 h-1 rounded-full bg-[#635BFF] shadow-[0_0_4px_#635BFF]" />
-              Urgent — Routing to Engineering
-            </motion.div>
-          </motion.div>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
-// ─── Visual 3: ML Credibility Data Grid ─────────────────────────────────────────
-// Two overlapping glassmorphic cards with a scanner line sweeping over text lines,
-// then a "99% CREDIBLE" badge stamps on with a spring bounce.
-function CredibilityGridVisual() {
-  return (
-    <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden flex items-center justify-center">
-      <div className="relative w-[80%] max-w-[300px] h-[70%]">
-        {/* ── Back card (slowly pulses) ── */}
-        <motion.div
-          className="absolute rounded-xl border border-white/[0.06] overflow-hidden"
-          style={{
-            width: "88%",
-            height: "82%",
-            top: "4%",
-            left: "12%",
-            background: "rgba(255,255,255,0.03)",
-            backdropFilter: "blur(8px)",
-          }}
-          animate={{ opacity: [0.4, 0.7, 0.4], scale: [0.98, 1.01, 0.98] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        >
-          {/* Skeleton text lines */}
-          <div className="p-4 flex flex-col gap-2 pt-6">
-            <div className="h-1.5 rounded-full bg-white/[0.06] w-[80%]" />
-            <div className="h-1.5 rounded-full bg-white/[0.04] w-[60%]" />
-            <div className="h-1.5 rounded-full bg-white/[0.06] w-[90%]" />
-            <div className="h-1.5 rounded-full bg-white/[0.04] w-[45%]" />
-            <div className="h-1.5 rounded-full bg-white/[0.06] w-[70%]" />
-          </div>
-        </motion.div>
-
-        {/* ── Front card (with scanner & badge) ── */}
-        <motion.div
-          className="absolute rounded-xl border border-white/[0.08] overflow-hidden"
-          style={{
-            width: "88%",
-            height: "82%",
-            top: "14%",
-            left: "0%",
-            background: "rgba(10,10,10,0.75)",
-            backdropFilter: "blur(12px)",
-            boxShadow: "0 20px 50px rgba(0,0,0,0.5), 0 0 24px rgba(99,91,255,0.06)",
-          }}
-          animate={{ y: [-3, 3, -3] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        >
-          {/* Card header */}
-          <div className="px-4 pt-3 pb-2 border-b border-white/[0.06] flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-sm bg-[#635BFF]/20 border border-[#635BFF]/30" />
-              <div className="h-1.5 rounded-full bg-white/15 w-16" />
-            </div>
-            <div className="h-1.5 rounded-full bg-white/[0.06] w-8" />
-          </div>
-
-          {/* Text lines area — relative container for scanner */}
-          <div className="relative p-4 flex flex-col gap-2.5">
-            {/* Mock text lines */}
-            {[85, 60, 92, 48, 75, 55, 88].map((w, i) => (
-              <div
-                key={i}
-                className="h-[5px] rounded-full"
-                style={{
-                  width: `${w}%`,
-                  background: i % 2 === 0 ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0.05)",
-                }}
-              />
-            ))}
-
-            {/* Scanner line — sweeps top to bottom */}
-            <motion.div
-              className="absolute left-0 right-0 h-[2px]"
-              style={{
-                background: "linear-gradient(90deg, transparent 0%, #635BFF 30%, #635BFF 70%, transparent 100%)",
-                boxShadow: "0 0 12px rgba(99,91,255,0.6), 0 0 24px rgba(99,91,255,0.3)",
-              }}
-              animate={{
-                top: ["0%", "100%", "100%"],
-                opacity: [0.9, 0.9, 0],
-              }}
-              transition={{
-                duration: 6,
-                repeat: Infinity,
-                ease: "easeInOut",
-                times: [0, 0.55, 0.6],
-              }}
-            />
-          </div>
-
-          {/* ── VERIFIED badge — stamps on with spring bounce ── */}
-          <motion.div
-            className="absolute bottom-4 right-4 flex items-center gap-1.5 px-2.5 py-1 rounded-lg"
-            style={{
-              background: "rgba(34,197,94,0.10)",
-              border: "1px solid rgba(34,197,94,0.30)",
-              boxShadow: "0 0 16px rgba(34,197,94,0.15)",
-            }}
-            animate={{
-              scale: [0, 0, 0, 1.2, 0.95, 1, 1, 1, 0],
-              opacity: [0, 0, 0, 1, 1, 1, 1, 1, 0],
-            }}
-            transition={{
-              duration: 6,
-              repeat: Infinity,
-              ease: "easeInOut",
-              times: [0, 0.5, 0.58, 0.64, 0.68, 0.72, 0.88, 0.93, 1],
-            }}
-          >
-            <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(34,197,94,0.8)]" />
-            <span className="text-[9px] font-bold text-emerald-400 uppercase tracking-wider">
-              99% Credible
-            </span>
-          </motion.div>
-        </motion.div>
-      </div>
-    </div>
-  );
-}
-
 // ─── Geometric Pattern ──────────────────────────────────────────────────────────
 function GeometricPattern() {
   return (
@@ -494,8 +220,6 @@ function CaseStudyCard({
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           {index === 0 && <PharmacyDashboardVisual />}
-          {index === 1 && <SupportTerminalVisual />}
-          {index === 2 && <CredibilityGridVisual />}
         </motion.div>
 
         {/* Accent orb */}
@@ -527,7 +251,7 @@ function CaseStudyCard({
           >
             <span
               className="block text-xl font-bold tracking-tight"
-              style={{ color: "#635BFF", lineHeight: 1.1 }}
+              style={{ color: "#918BFF", lineHeight: 1.1 }}
             >
               {study.stat}
             </span>
@@ -585,7 +309,7 @@ function CaseStudyCard({
             transform: isHovered ? "translateX(0)" : "translateX(-8px)",
           }}
         >
-          <span className="text-sm font-semibold" style={{ color: "#635BFF" }}>
+          <span className="text-sm font-semibold" style={{ color: "#918BFF" }}>
             View Deployment
           </span>
           <ArrowRight size={14} style={{ color: "#635BFF" }} />
@@ -626,7 +350,7 @@ export default function FeaturedWork() {
         >
           <span className="badge inline-flex mb-6">
             <Sparkles size={12} />
-            Case Studies
+            Our work
           </span>
 
           <h2
@@ -634,16 +358,16 @@ export default function FeaturedWork() {
             className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
             style={{ letterSpacing: "-0.03em" }}
           >
-            Work That Speaks{" "}
-            <span className="glow-text">For Itself.</span>
+            Real projects,{" "}
+            <span className="glow-text">real builds.</span>
           </h2>
 
           <p
             className="text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
             style={{ color: "var(--text-secondary)" }}
           >
-            A selection of our latest deployments across web engineering and AI
-            automation.
+            A look at what we&apos;ve designed and shipped, from a client
+            website to a complete business system.
           </p>
         </motion.div>
 

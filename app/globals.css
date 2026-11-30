@@ -8,7 +8,8 @@
   --bg-card-hover: #222222;
   --text-primary: #FAFAF8;
   --text-secondary: #A0A0A0;
-  --text-muted: #606060;
+  --text-muted: #8F8F8F;
+  --accent-text: #918BFF;
   --accent: #635BFF;
   --accent-glow: rgba(99, 91, 255, 0.35);
   --accent-subtle: rgba(99, 91, 255, 0.1);
@@ -538,3 +539,44 @@ body.drawer-open {
   will-change: opacity;
 }
 
+
+/* ── Accessibility ─────────────────────────────────────────── */
+
+/* Visible keyboard focus everywhere (beats utility outline-none) */
+html :focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Respect the visitor's reduced-motion setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

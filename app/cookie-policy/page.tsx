@@ -92,7 +92,7 @@ function Section({
       <div className="flex items-baseline gap-4 mb-5">
         <span
           className="font-mono text-sm font-bold tracking-wider"
-          style={{ color: "var(--accent)" }}
+          style={{ color: "var(--accent-text)" }}
         >
           {number}
         </span>
@@ -210,7 +210,7 @@ export default function CookiePolicyPage() {
               src="/logo.png"
             />
             <span className="text-lg font-bold tracking-widest text-white select-none">
-              HUZ<span style={{ color: "var(--accent)" }}>.</span>
+              HUZ<span style={{ color: "var(--accent-text)" }}>.</span>
             </span>
           </Link>
 
@@ -273,7 +273,7 @@ export default function CookiePolicyPage() {
                 className={`text-left text-sm px-3 py-2 rounded-md transition-all duration-200 ${
                   activeSection === id
                     ? "text-white"
-                    : "text-gray-500 hover:text-gray-300"
+                    : "text-gray-400 hover:text-gray-300"
                 }`}
                 style={
                   activeSection === id
@@ -289,7 +289,7 @@ export default function CookiePolicyPage() {
                   style={{
                     color:
                       activeSection === id
-                        ? "var(--accent)"
+                        ? "var(--accent-text)"
                         : "var(--text-muted)",
                   }}
                 >
@@ -303,7 +303,7 @@ export default function CookiePolicyPage() {
       )}
 
       {/* ── Main Content ───────────────────────────────────────────────── */}
-      <main className="relative z-10 pt-28 pb-24">
+      <main id="main-content" className="relative z-10 pt-28 pb-24">
         <div className="container mx-auto px-4 md:px-6">
           {/* Page Header */}
           <motion.div
@@ -316,20 +316,20 @@ export default function CookiePolicyPage() {
               <span
                 className="inline-block px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase"
                 style={{
-                  color: "var(--accent)",
+                  color: "var(--accent-text)",
                   background: "var(--accent-subtle)",
                   border: "1px solid rgba(99, 91, 255, 0.2)",
                 }}
               >
                 Legal
               </span>
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-gray-400">
                 Last updated — August 2026
               </span>
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.1] mb-6">
               Cookie{" "}
-              <span style={{ color: "var(--accent)" }}>Policy</span>
+              <span style={{ color: "var(--accent-text)" }}>Policy</span>
             </h1>
             <p className="text-lg md:text-xl leading-relaxed text-gray-400 max-w-2xl">
               <span className="text-white font-medium">
@@ -463,12 +463,12 @@ export default function CookiePolicyPage() {
                   <Link
                     href="/privacy"
                     className="font-medium transition-colors duration-200"
-                    style={{ color: "var(--accent)" }}
+                    style={{ color: "var(--accent-text)" }}
                     onMouseEnter={(e) =>
                       (e.currentTarget.style.color = "#8b85ff")
                     }
                     onMouseLeave={(e) =>
-                      (e.currentTarget.style.color = "var(--accent)")
+                      (e.currentTarget.style.color = "var(--accent-text)")
                     }
                   >
                     Privacy Policy
@@ -480,12 +480,12 @@ export default function CookiePolicyPage() {
                   <a
                     href="mailto:info@huzsolutions.com"
                     className="font-medium transition-colors duration-200"
-                    style={{ color: "var(--accent)" }}
+                    style={{ color: "var(--accent-text)" }}
                     onMouseEnter={(e) =>
                       (e.currentTarget.style.color = "#8b85ff")
                     }
                     onMouseLeave={(e) =>
-                      (e.currentTarget.style.color = "var(--accent)")
+                      (e.currentTarget.style.color = "var(--accent-text)")
                     }
                   >
                     info@huzsolutions.com
@@ -504,17 +504,17 @@ export default function CookiePolicyPage() {
                 style={{ borderTop: "1px solid var(--border)" }}
               >
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-gray-400">
                     Questions about cookies?{" "}
                     <a
                       href="mailto:info@huzsolutions.com"
                       className="transition-colors duration-200 font-medium"
-                      style={{ color: "var(--accent)" }}
+                      style={{ color: "var(--accent-text)" }}
                       onMouseEnter={(e) =>
                         (e.currentTarget.style.color = "#8b85ff")
                       }
                       onMouseLeave={(e) =>
-                        (e.currentTarget.style.color = "var(--accent)")
+                        (e.currentTarget.style.color = "var(--accent-text)")
                       }
                     >
                       info@huzsolutions.com
@@ -597,7 +597,7 @@ export default function CookiePolicyPage() {
                             className="font-mono text-[10px] mr-1.5 transition-colors duration-300"
                             style={{
                               color: isActive
-                                ? "var(--accent)"
+                                ? "var(--accent-text)"
                                 : "var(--text-muted)",
                             }}
                           >
@@ -615,7 +615,7 @@ export default function CookiePolicyPage() {
                     className="h-px w-full mb-4"
                     style={{ background: "var(--border)" }}
                   />
-                  <p className="text-[11px] leading-relaxed text-gray-600">
+                  <p className="text-[11px] leading-relaxed text-gray-400">
                     Minimal cookies. Maximum transparency.
                     <br />
                     No trackers, no profiling.
@@ -649,7 +649,7 @@ export default function CookiePolicyPage() {
                 src="/logo.png"
               />
               <span className="text-base font-bold tracking-widest text-white select-none">
-                HUZ<span style={{ color: "var(--accent)" }}>.</span>
+                HUZ<span style={{ color: "var(--accent-text)" }}>.</span>
               </span>
             </Link>
             <span className="text-xs" style={{ color: "var(--text-muted)" }}>

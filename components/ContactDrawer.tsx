@@ -39,13 +39,13 @@ const labelClasses =
   "block text-[0.7rem] font-medium text-text-muted uppercase tracking-[0.08em] mb-2";
 
 const inputClasses =
-  "drawer-input w-full px-4 py-3 bg-[#1A1A1A] border border-white/10 rounded-xl text-text-primary text-sm font-[inherit] outline-none transition-all duration-200 placeholder:text-text-muted/60 focus:border-[#635BFF] focus:ring-2 focus:ring-[#635BFF]/20 focus:bg-[#1e1e24]";
+  "drawer-input w-full px-4 py-3 bg-[#1A1A1A] border border-white/10 rounded-xl text-text-primary text-sm font-[inherit] outline-none transition-all duration-200 placeholder:text-text-muted focus:border-[#635BFF] focus:ring-2 focus:ring-[#635BFF]/20 focus:bg-[#1e1e24]";
 
 const pillClasses =
   "px-3.5 py-1.5 rounded-full border border-white/10 text-xs font-medium text-text-secondary cursor-pointer transition-all duration-200 hover:bg-white/5 hover:border-white/20 hover:text-text-primary select-none";
 
 const pillActiveClasses =
-  "px-3.5 py-1.5 rounded-full border border-[#635BFF]/50 text-xs font-medium text-[#635BFF] cursor-pointer transition-all duration-200 bg-[#635BFF]/10 select-none";
+  "px-3.5 py-1.5 rounded-full border border-[#635BFF]/50 text-xs font-medium text-[#918BFF] cursor-pointer transition-all duration-200 bg-[#635BFF]/10 select-none";
 
 // ─── Sub-components ─────────────────────────────────────────────────────────────
 
@@ -296,7 +296,7 @@ export default function ContactDrawer({ isOpen, onClose }: ContactDrawerProps) {
                   {/* Email (required) */}
                   <motion.div variants={fadeUpItem}>
                     <label htmlFor="drawer-email" className={labelClasses}>
-                      Email <span className="text-[#635BFF]">*</span>
+                      Email <span className="text-[#918BFF]">*</span>
                     </label>
                     <input
                       id="drawer-email"
@@ -315,7 +315,7 @@ export default function ContactDrawer({ isOpen, onClose }: ContactDrawerProps) {
                     <label htmlFor="drawer-phone" className={labelClasses}>
                       Phone{" "}
                       {isPhoneRequired ? (
-                        <span className="text-[#635BFF]">*</span>
+                        <span className="text-[#918BFF]">*</span>
                       ) : (
                         <span className="normal-case tracking-normal text-text-muted/70 font-normal">
                           (optional)
@@ -408,7 +408,7 @@ export default function ContactDrawer({ isOpen, onClose }: ContactDrawerProps) {
                             inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium
                             transition-all duration-200 cursor-pointer border
                             ${isActive
-                              ? "bg-[#635BFF]/15 border-[#635BFF]/50 text-[#635BFF] shadow-[0_0_16px_rgba(99,91,255,0.15)]"
+                              ? "bg-[#635BFF]/15 border-[#635BFF]/50 text-[#918BFF] shadow-[0_0_16px_rgba(99,91,255,0.15)]"
                               : "bg-transparent border-white/10 text-text-secondary hover:bg-white/5 hover:border-white/20 hover:text-text-primary"
                             }
                           `}

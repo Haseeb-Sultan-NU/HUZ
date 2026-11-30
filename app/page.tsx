@@ -1,560 +1,464 @@
-"use client";
-
-import { useRef, useState, useEffect } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useMotionValue, useSpring } from "framer-motion";
 import {
   ArrowRight,
-  Sparkles,
-  Mail,
+  Check,
+  ShoppingBag,
+  CalendarCheck,
+  Building2,
+  Search,
+  Wrench,
+  RefreshCw,
 } from "lucide-react";
-import CompanyMarquee from "@/components/CompanyMarquee";
-import ServicesSection from "@/components/ServicesSection";
-import ContactDrawer from "@/components/ContactDrawer";
-import ProcessTimeline from "@/components/ProcessTimeline";
-import FeaturedWork from "@/components/FeaturedWork";
-import WhyHuz from "@/components/WhyHuz";
-import FAQ from "@/components/FAQ";
+import SiteNav from "@/components/SiteNav";
+import FreeCheckForm from "@/components/FreeCheckForm";
 import Footer from "@/components/Footer";
-import WebsiteShowcase from "@/components/WebsiteShowcase";
 
+export const metadata: Metadata = {
+  title: "Website Accessibility Audits & Fixes | HUZ",
+  description:
+    "We find and fix accessibility issues in your website's code. Any platform, no rebuild, no overlay widgets, and monthly re-checks to keep it fixed. Get a free 5-issue check.",
+  keywords: [
+    "website accessibility audit",
+    "accessibility fixes",
+    "WCAG 2.2",
+    "European Accessibility Act",
+    "EAA compliance",
+    "Shopify accessibility",
+    "WooCommerce accessibility",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Website Accessibility Audits & Fixes | HUZ",
+    description:
+      "Accessibility issues found, fixed in your code and kept fixed. Any platform, no rebuild, no overlay widgets.",
+    type: "website",
+    locale: "en_US",
+    url: "https://huzsolutions.com",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Website Accessibility Audits & Fixes | HUZ",
+    description:
+      "Accessibility issues found, fixed in your code and kept fixed. Any platform, no rebuild, no overlay widgets.",
+  },
+};
 
-
-
-// ─── Animated Background ───────────────────────────────────────────────────────
-const ORBS = [
-  { size: 700, x: "10%", y: "-15%", color: "rgba(99,91,255,0.22)", dur: 22, delay: 0 },
-  { size: 480, x: "70%", y: "30%", color: "rgba(99,91,255,0.14)", dur: 28, delay: -6 },
-  { size: 380, x: "40%", y: "65%", color: "rgba(167,139,250,0.10)", dur: 18, delay: -11 },
-  { size: 300, x: "-5%", y: "55%", color: "rgba(99,91,255,0.09)", dur: 32, delay: -4 },
+// ─── Content ───────────────────────────────────────────────────────────────────
+const TRUST = [
+  "Tested against WCAG 2.2 AA",
+  "Aligned with EN 301 549, the EU standard",
+  "Checked with axe, Lighthouse and the NVDA screen reader",
+  "Real code fixes, never overlays",
 ];
 
-const PARTICLES = Array.from({ length: 28 }, (_, i) => ({
-  id: i,
-  x: Math.random() * 100,
-  y: Math.random() * 100,
-  size: Math.random() * 2.5 + 0.5,
-  dur: Math.random() * 14 + 10,
-  delay: -(Math.random() * 20),
-  driftX: (Math.random() - 0.5) * 120,
-  driftY: (Math.random() - 0.5) * 80,
-}));
+const AUDIENCES = [
+  {
+    Icon: ShoppingBag,
+    title: "Online stores",
+    body: "Shoppers who use a screen reader or keyboard should be able to browse, add to cart and pay. We make sure they can.",
+  },
+  {
+    Icon: CalendarCheck,
+    title: "Booking and ticketing sites",
+    body: "Search, pick a date, book, pay. Every step works for every visitor.",
+  },
+  {
+    Icon: Building2,
+    title: "Web agencies",
+    body: "Offer accessibility to your clients under your own brand. We do the work quietly in the background.",
+  },
+];
 
-function AnimatedBackground() {
-  const [isMounted, setIsMounted] = useState(false);
+const STEPS = [
+  {
+    Icon: Search,
+    title: "Free check",
+    body: "We scan your site and explain five real issues we found, in plain English. One page, no jargon, no obligation.",
+  },
+  {
+    Icon: Wrench,
+    title: "Audit + fix sprint",
+    body: "We test your key pages by hand and with tools, then fix every issue directly in your code. You get a before-and-after report showing each fix.",
+  },
+  {
+    Icon: RefreshCw,
+    title: "Monthly care",
+    body: "Sites change, and new issues creep in. Every month we re-check your key pages, fix anything new and send you a short report.",
+  },
+];
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+const RESULTS = [
+  { value: "216 → 0", label: "elements failing automated checks (axe)" },
+  { value: "91 → 100", label: "Lighthouse accessibility score" },
+  { value: "7 of 7", label: "keyboard and screen-reader checks now pass" },
+];
 
-  if (!isMounted) {
-    return (
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none"
-        style={{ position: "fixed", inset: 0, zIndex: 0, overflow: "hidden" }}
-      >
-        <div className="noise-overlay" />
-      </div>
-    );
-  }
+const PLANS = [
+  {
+    name: "Audit + Fix Sprint",
+    price: "$390",
+    suffix: "one-off, from",
+    features: [
+      "Full audit of your key pages",
+      "Code fixes for every issue we find",
+      "Before-and-after report",
+      "Delivered in 5–10 working days",
+    ],
+    featured: false,
+  },
+  {
+    name: "Monthly Care",
+    price: "$149",
+    suffix: "per month",
+    features: [
+      "Monthly re-check of your key pages",
+      "Fixes for new issues (up to 2 hours)",
+      "Short monthly report",
+      "Cancel anytime",
+    ],
+    featured: true,
+  },
+];
 
+const FAQS = [
+  {
+    q: "Will this make my site legally compliant?",
+    a: "No one can honestly promise that, so be careful of anyone who does. Laws are enforced country by country, and tools catch only part of the issues. We fix what we find against WCAG 2.2 AA, the standard the EU uses, and document every fix so you can show the work.",
+  },
+  {
+    q: "Which platforms do you work with?",
+    a: "All of them: Shopify, WooCommerce, WordPress, React, Next.js and custom code. On hosted builders like Wix or Squarespace some fixes aren't possible, and we'll tell you which before you pay.",
+  },
+  {
+    q: "Will you rebuild my website?",
+    a: "No. We fix your existing site. Your design, content and setup stay exactly as they are.",
+  },
+  {
+    q: "What access do you need?",
+    a: "Theme or code access, or a staging copy. We never need payment or customer data.",
+  },
+  {
+    q: "Is my business covered by the EU law?",
+    a: "If you sell to EU consumers online, probably yes. Microenterprises (under 10 staff and under €2 million turnover) are largely exempt. Not sure? Ask in your free check.",
+  },
+  {
+    q: "What if my site changes after the fix?",
+    a: "That's what Monthly Care is for. We catch new issues before they pile up.",
+  },
+  {
+    q: "Can I cancel Monthly Care?",
+    a: "Yes, anytime. No contracts.",
+  },
+];
+
+// ─── Small building blocks ─────────────────────────────────────────────────────
+function SectionHeading({
+  id,
+  eyebrow,
+  title,
+  intro,
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  intro?: string;
+}) {
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none select-none"
-      style={{ position: "fixed", inset: 0, zIndex: 0, overflow: "hidden" }}
-    >
-      <div className="noise-overlay" />
-
-      {ORBS.map((orb, i) => (
-        <motion.div
-          key={i}
-          style={{
-            position: "absolute",
-            left: orb.x,
-            top: orb.y,
-            width: orb.size,
-            height: orb.size,
-            borderRadius: "50%",
-            background: `radial-gradient(circle at 40% 40%, ${orb.color} 0%, transparent 70%)`,
-            filter: "blur(80px)",
-            willChange: "transform, opacity",
-          }}
-          animate={{
-            x: [0, 60 * (i % 2 === 0 ? 1 : -1), -40, 0],
-            y: [0, -50, 30, 0],
-            scale: [1, 1.12, 0.95, 1],
-            opacity: [0.8, 1, 0.7, 0.8],
-          }}
-          transition={{ duration: orb.dur, delay: orb.delay, repeat: Infinity, ease: "easeInOut" }}
-        />
-      ))}
-
-      {PARTICLES.map((p) => (
-        <motion.div
-          key={p.id}
-          style={{
-            position: "absolute",
-            left: `${p.x}%`,
-            top: `${p.y}%`,
-            width: p.size,
-            height: p.size,
-            borderRadius: "50%",
-            background: "rgba(99,91,255,0.7)",
-            boxShadow: `0 0 ${p.size * 3}px rgba(99,91,255,0.5)`,
-            willChange: "transform, opacity",
-          }}
-          animate={{
-            x: [0, p.driftX, 0],
-            y: [0, p.driftY, 0],
-            opacity: [0, 0.6, 0.2, 0.7, 0],
-          }}
-          transition={{ duration: p.dur, delay: p.delay, repeat: Infinity, ease: "easeInOut" }}
-        />
-      ))}
-
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          backgroundImage: "radial-gradient(circle, rgba(99,91,255,0.12) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-          maskImage: "radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%)",
-          WebkitMaskImage: "radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%)",
-          opacity: 0.35,
-        }}
-      />
+    <div className="mx-auto mb-12 max-w-2xl text-center">
+      <p className="badge mb-5">{eyebrow}</p>
+      <h2 id={id} className="text-3xl font-bold tracking-tight text-white md:text-5xl" style={{ letterSpacing: "-0.03em" }}>
+        {title}
+      </h2>
+      {intro && <p className="mt-4 text-lg leading-relaxed text-text-secondary">{intro}</p>}
     </div>
   );
 }
 
-// ─── Animated Headline ─────────────────────────────────────────────────────────
-function AnimatedHeadline() {
-  return (
-    <motion.h1
-      id="hero-headline"
-      className="text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-center text-white max-w-5xl mx-auto"
-      style={{
-        lineHeight: 1.1,
-      }}
-      aria-label="Stop doing manual work. Start scaling your web presence."
-    >
-      <motion.span
-        className="inline-block"
-        initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-      >
-        Stop doing <span className="text-[#635BFF]">manual work.</span>
-      </motion.span>
-      <br className="hidden md:block" />
-      <motion.span
-        className="inline-block"
-        initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 0.65, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {" "}Start scaling your <span className="text-[#635BFF]">web presence.</span>
-      </motion.span>
-    </motion.h1>
-  );
-}
-
-// ─── Hero Section ──────────────────────────────────────────────────────────────
-function HeroSection({ openDrawer }: { openDrawer: () => void }) {
-  return (
-    <section
-      id="hero"
-      className="relative overflow-hidden bg-[#0A0A0A]"
-      style={{ minHeight: "80vh", paddingTop: "200px", paddingBottom: "160px" }}
-      aria-labelledby="hero-headline"
-    >
-      {/* ── Static Ambient Glow ── */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `radial-gradient(circle at 50% 50%, rgba(99,91,255,0.1), transparent 50%)`,
-        }}
-        aria-hidden="true"
-      />
-
-      {/* ── Content ── */}
-      <div className="relative z-10 container">
-        <div className="flex flex-col items-center text-center max-w-6xl mx-auto">
-          <AnimatedHeadline />
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.75 }}
-            className="text-white/60 text-lg md:text-xl max-w-2xl mx-auto mt-6 text-center leading-relaxed"
-          >
-            Your business shouldn&apos;t be slowed down by repetitive tasks or a sluggish website. We engineer custom web apps and AI workflows that run your operations on autopilot.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="flex justify-center gap-4 mt-10"
-          >
-            <MagneticButton id="hero-cta-primary" onClick={openDrawer} className="bg-[#635BFF] hover:bg-[#524be3] text-white">
-              Start a Project
-              <ArrowRight size={18} />
-            </MagneticButton>
-            <a id="hero-cta-secondary" href="#services" className="btn-secondary border border-white/10 bg-white/5 text-white hover:bg-white/10 flex items-center justify-center px-6 rounded-full font-medium transition-colors">
-              Explore Services
-            </a>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.1 }}
-            className="w-full mt-16"
-          >
-            <div className="accent-line mb-10" />
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {stats.map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1.15 + i * 0.08, duration: 0.5 }}
-                  className="flex flex-col gap-1"
-                >
-                  <span className="text-3xl font-bold tracking-tight" style={{ color: "var(--accent)" }}>
-                    {stat.value}
-                  </span>
-                  <span className="text-sm" style={{ color: "var(--text-muted)" }}>
-                    {stat.label}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function MagneticButton({
-  children,
-  className = "",
-  href,
-  id,
-  onClick,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  href?: string;
-  id?: string;
-  onClick?: () => void;
-}) {
-  const ref = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springConfig = { stiffness: 350, damping: 20, mass: 0.5 };
-  const springX = useSpring(x, springConfig);
-  const springY = useSpring(y, springConfig);
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-    x.set((e.clientX - centerX) * 0.35);
-    y.set((e.clientY - centerY) * 0.35);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.button
-      ref={ref as React.Ref<HTMLButtonElement>}
-      id={id}
-      style={{ x: springX, y: springY }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className={`btn-primary ${className}`}
-      whileTap={{ scale: 0.97 }}
-      onClick={onClick ? onClick : href ? () => window.open(href, "_blank") : undefined}
-    >
-      {children}
-    </motion.button>
-  );
-}
-
-// ─── Nav ───────────────────────────────────────────────────────────────────────
-const NAV_LINKS = [
-  { label: "Capabilities", href: "#services" },
-  { label: "Deployments", href: "#work" },
-  { label: "Architecture", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
-
-function Navbar({ onLaunchProject }: { onLaunchProject: () => void }) {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  return (
-    <motion.nav
-      aria-label="Main navigation"
-      initial={{ opacity: 0, y: -24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100 }}
-    >
-      {/* Outer padding shell — creates the floating gap */}
-      <div
-        style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          padding: scrolled ? "10px 24px" : "18px 24px",
-          transition: "padding 0.4s ease",
-        }}
-      >
-        {/* Glassmorphic pill container */}
-        <motion.div
-          animate={{
-            backgroundColor: scrolled ? "rgba(10,10,10,0.88)" : "rgba(10,10,10,0.50)",
-            borderColor: scrolled ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.07)",
-            boxShadow: scrolled
-              ? "0 8px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(99,91,255,0.1)"
-              : "0 4px 20px rgba(0,0,0,0.3)",
-          }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: "12px 20px",
-            borderRadius: "16px",
-            border: "1px solid rgba(255,255,255,0.07)",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
-          }}
-        >
-          {/* ── Brand + status ── */}
-          <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex items-center gap-3"
-          >
-            {/* Logo + Wordmark */}
-            <Link className="inline-flex items-center gap-3 group focus:outline-none" href="/">
-              <Image
-                alt="HUZ Logo"
-                className="h-7 w-auto object-contain transition-transform group-hover:scale-105"
-                height={32}
-                priority
-                src="/logo.png"
-                width={32}
-              />
-              <span className="text-xl md:text-2xl font-bold tracking-widest text-white select-none">
-                HUZ<span className="text-[#635BFF]">.</span>
-              </span>
-            </Link>
-
-
-          </motion.div>
-
-          {/* ── Nav links ── */}
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="hidden md:flex items-center gap-1"
-          >
-            {NAV_LINKS.map((link) =>
-              link.label === "Contact" ? (
-                <button key={link.label} onClick={onLaunchProject} className="nav-link">
-                  {link.label}
-                </button>
-              ) : (
-                <a key={link.label} href={link.href} className="nav-link">
-                  {link.label}
-                </a>
-              )
-            )}
-          </motion.div>
-
-          {/* ── CTA ── */}
-          <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="hidden md:block"
-          >
-            <MagneticButton id="nav-cta" onClick={onLaunchProject} className="text-sm !py-2.5 !px-5">
-              Launch Project
-              <ArrowRight size={14} />
-            </MagneticButton>
-          </motion.div>
-        </motion.div>
-      </div>
-    </motion.nav>
-  );
-}
-
-
-// ─── Stats ─────────────────────────────────────────────────────────────────────
-const stats = [
-  { value: "50+", label: "Projects Delivered" },
-  { value: "99%", label: "Client Satisfaction" },
-  { value: "3x", label: "Avg. Faster Time-to-Market" },
-  { value: "24/7", label: "AI Systems Uptime" },
-];
-
-
-// ─── Main Page ─────────────────────────────────────────────────────────────────
+// ─── Page ──────────────────────────────────────────────────────────────────────
 export default function Home() {
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-
-  const openDrawer = () => {
-    setIsDrawerOpen(true);
-    document.body.classList.add("drawer-open");
-  };
-
-  const closeDrawer = () => {
-    setIsDrawerOpen(false);
-    document.body.classList.remove("drawer-open");
-  };
-
   return (
     <>
-      {/* Immersive interactive background */}
-      <AnimatedBackground />
+      <SiteNav />
 
-      {/* Navbar */}
-      <Navbar onLaunchProject={openDrawer} />
-
-      <main>
-        {/* ── HERO ──────────────────────────────────────────────────────────── */}
-        <HeroSection openDrawer={openDrawer} />
-
-        {/* ── MARQUEE ──────────────────────────────────────────────────────── */}
-        <CompanyMarquee />
-
-        {/* ── SERVICES ──────────────────────────────────────────────────────── */}
-        <ServicesSection />
-
-        {/* ── PROCESS TIMELINE ────────────────────────────────────────────── */}
-        <ProcessTimeline />
-
-        {/* ── WEBSITE SHOWCASE ────────────────────────────────────────── */}
-        <section className="relative py-24">
-          <WebsiteShowcase />
-
-          {/* CTA beneath the showcase */}
-          <div className="flex justify-center mt-12">
-            <Link
-              href="/projects/suncity"
-              className="group relative inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full text-sm font-semibold tracking-wide text-white/90 transition-all duration-300 hover:text-white hover:scale-[1.03] active:scale-[0.98]"
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.10)",
-                backdropFilter: "blur(12px)",
-                WebkitBackdropFilter: "blur(12px)",
-                boxShadow: "0 0 0 0 rgba(99,91,255,0), 0 4px 24px rgba(0,0,0,0.3)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(99,91,255,0.12)";
-                e.currentTarget.style.borderColor = "rgba(99,91,255,0.35)";
-                e.currentTarget.style.boxShadow = "0 0 24px rgba(99,91,255,0.2), 0 8px 32px rgba(0,0,0,0.4)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "rgba(255,255,255,0.03)";
-                e.currentTarget.style.borderColor = "rgba(255,255,255,0.10)";
-                e.currentTarget.style.boxShadow = "0 0 0 0 rgba(99,91,255,0), 0 4px 24px rgba(0,0,0,0.3)";
-              }}
+      <main id="main-content">
+        {/* 1. Hero */}
+        <section aria-labelledby="hero-headline" className="relative overflow-hidden pb-20 pt-40 md:pb-28 md:pt-48">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{ background: "radial-gradient(ellipse 70% 50% at 50% 30%, rgba(99,91,255,0.16), transparent 70%)" }}
+          />
+          <div className="container relative text-center">
+            <p className="badge mb-6">Website accessibility, done properly</p>
+            <h1
+              id="hero-headline"
+              className="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-white md:text-6xl lg:text-7xl"
+              style={{ lineHeight: 1.08, letterSpacing: "-0.035em" }}
             >
-              Read Full Case Study
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+              Website accessibility, fixed in your code{" "}
+              <span className="text-[#918BFF]">and kept fixed.</span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/75 md:text-xl">
+              We find what stops people with disabilities from using your site, fix it in your existing code, and
+              re-check it every month. Any platform. No rebuild. No overlay widgets.
+            </p>
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link href="#free-check" className="btn-primary">
+                Get my free 5-issue check
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Link href="/case-study/accessible-online-store" className="btn-secondary">
+                See a real before and after
+              </Link>
+            </div>
+            <p className="mt-6 text-sm text-text-secondary">
+              Free check in 48 hours · No card needed · Fixes from $390
+            </p>
           </div>
         </section>
 
-        {/* ── FEATURED WORK / CASE STUDIES ────────────────────────────────── */}
-        <FeaturedWork />
+        {/* 2. Trust strip */}
+        <section aria-label="How we test" className="border-y border-white/10 bg-[#0d0d0d]">
+          <ul className="container flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-6 text-sm text-white/80">
+            {TRUST.map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <Check size={16} className="text-[#4ade80]" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
 
-        {/* ── WHY HUZ? ───────────────────────────────────────────────────── */}
-        <WhyHuz />
+        {/* 3. Why now */}
+        <section aria-labelledby="why-now" className="section">
+          <div className="container grid items-start gap-12 md:grid-cols-2">
+            <div>
+              <p className="badge mb-5">Why now</p>
+              <h2 id="why-now" className="text-3xl font-bold tracking-tight text-white md:text-5xl" style={{ letterSpacing: "-0.03em" }}>
+                The EU accessibility law already covers online sales
+              </h2>
+            </div>
+            <div className="space-y-5 text-lg leading-relaxed text-white/80">
+              <p>
+                Since 28 June 2025, the European Accessibility Act has required online stores, booking sites, banking
+                and transport services to be usable by people with disabilities. It applies to businesses outside the
+                EU too, if they sell to EU customers.
+              </p>
+              <p>
+                Most sites still fail the basics: images with no description, text too faint to read, and checkout
+                forms a screen reader can&apos;t use.
+              </p>
+              <p>
+                <strong className="text-white">Widgets won&apos;t fix it.</strong> They sit on top of the problem. In
+                2025 the US FTC fined accessiBe $1 million for claiming its widget made websites compliant. Real fixes
+                happen in the code, and that&apos;s the only kind we do.
+              </p>
+            </div>
+          </div>
+        </section>
 
-        {/* ── FAQ ────────────────────────────────────────────────────────── */}
-        <FAQ />
-      </main>
+        {/* 4. Who we help */}
+        <section aria-labelledby="who-we-help" className="section pt-0">
+          <div className="container">
+            <SectionHeading id="who-we-help" eyebrow="Who we help" title="Built for sites that sell, book and serve" />
+            <ul className="grid gap-6 md:grid-cols-3">
+              {AUDIENCES.map(({ Icon, title, body }) => (
+                <li key={title} className="rounded-2xl border border-white/10 bg-[#141414] p-7">
+                  <Icon size={28} className="text-[#918BFF]" aria-hidden="true" />
+                  <h3 className="mt-5 text-xl font-semibold text-white">{title}</h3>
+                  <p className="mt-3 leading-relaxed text-text-secondary">{body}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-center text-text-secondary">
+              Not selling online? The EU law may not cover you. Ask, and we&apos;ll give you a straight answer.
+            </p>
+          </div>
+        </section>
 
-      {/* ════════════════════════════════════════════════════════════════════ */}
-      {/* PRE-FOOTER CTA                                                              */}
-      {/* ════════════════════════════════════════════════════════════════════ */}
-      <section style={{ borderTop: "1px solid var(--border)" }}>
+        {/* 5. How it works */}
+        <section id="how-it-works" aria-labelledby="how-heading" className="section bg-[#0d0d0d]">
+          <div className="container">
+            <SectionHeading id="how-heading" eyebrow="How it works" title="Three steps to an accessible website" />
+            <ol className="grid gap-6 md:grid-cols-3">
+              {STEPS.map(({ Icon, title, body }, i) => (
+                <li key={title} className="rounded-2xl border border-white/10 bg-[#141414] p-7">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#635BFF] text-sm font-bold text-white">
+                      {i + 1}
+                    </span>
+                    <Icon size={22} className="text-[#918BFF]" aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-5 text-xl font-semibold text-white">{title}</h3>
+                  <p className="mt-3 leading-relaxed text-text-secondary">{body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-        {/* ─ Pre-footer CTA card ──────────────────────────────────────────── */}
-        <div className="container" style={{ paddingTop: 80, paddingBottom: 80 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.65 }}
-            className="footer-cta-card"
-          >
-            <div className="footer-cta-glow" aria-hidden="true" />
+        {/* 6. Proof */}
+        <section id="proof" aria-labelledby="proof-heading" className="section">
+          <div className="container">
+            <SectionHeading
+              id="proof-heading"
+              eyebrow="Case study"
+              title="Before and after: a real online store, fixed"
+              intro="We took a popular open-source online store and put it through our full process. Same design, same content. Here's what changed."
+            />
+            <dl className="grid gap-6 md:grid-cols-3">
+              {RESULTS.map((r) => (
+                <div key={r.label} className="flex flex-col rounded-2xl border border-white/10 bg-[#141414] p-7 text-center">
+                  <dt className="order-2 mt-2 text-text-secondary">{r.label}</dt>
+                  <dd className="text-4xl font-bold tracking-tight text-white">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              <figure className="overflow-hidden rounded-2xl border border-white/10 bg-[#141414]">
+                <Image
+                  src="/case-study/anon-before.jpg"
+                  alt="The store before the fixes: pale pink buttons and grey text with low contrast."
+                  width={1280}
+                  height={800}
+                  className="h-auto w-full"
+                />
+                <figcaption className="px-5 py-4 text-sm text-text-secondary">Before: 216 failing elements</figcaption>
+              </figure>
+              <figure className="overflow-hidden rounded-2xl border border-white/10 bg-[#141414]">
+                <Image
+                  src="/case-study/anon-after.jpg"
+                  alt="The same store after the fixes: identical layout, with darker pink buttons and readable text."
+                  width={1280}
+                  height={800}
+                  className="h-auto w-full"
+                />
+                <figcaption className="px-5 py-4 text-sm text-text-secondary">After: 0 failing elements, same design</figcaption>
+              </figure>
+            </div>
+            <div className="mt-10 text-center">
+              <Link href="/case-study/accessible-online-store" className="btn-secondary">
+                Read the full case study
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
 
-            <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-              <div className="flex flex-col gap-3 max-w-xl">
-                <span className="badge w-fit">
-                  <Sparkles size={12} />
-                  Start a Conversation
-                </span>
-                <h2
-                  className="text-2xl md:text-3xl font-bold tracking-tight"
-                  style={{ letterSpacing: "-0.025em" }}
+        {/* 7. Pricing */}
+        <section id="pricing" aria-labelledby="pricing-heading" className="section bg-[#0d0d0d]">
+          <div className="container">
+            <SectionHeading id="pricing-heading" eyebrow="Pricing" title="Simple, fixed pricing. No surprises." />
+            <ul className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+              {PLANS.map((plan) => (
+                <li
+                  key={plan.name}
+                  className={`flex flex-col rounded-2xl border p-8 ${
+                    plan.featured ? "border-[#918BFF]/60 bg-[#131320]" : "border-white/10 bg-[#141414]"
+                  }`}
                 >
-                  Ready to automate your operations
-                  <br />
-                  and <span className="glow-text">scale your web footprint?</span>
+                  <h3 className="text-xl font-semibold text-white">{plan.name}</h3>
+                  <p className="mt-4 flex items-baseline gap-2">
+                    <span className="text-5xl font-bold tracking-tight text-white">{plan.price}</span>
+                    <span className="text-text-secondary">{plan.suffix}</span>
+                  </p>
+                  <ul className="mt-6 flex-1 space-y-3">
+                    {plan.features.map((f) => (
+                      <li key={f} className="flex items-start gap-3 text-white/85">
+                        <Check size={18} className="mt-0.5 shrink-0 text-[#4ade80]" aria-hidden="true" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href="#free-check" className={`mt-8 justify-center ${plan.featured ? "btn-primary" : "btn-secondary"}`}>
+                    Start with a free check
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-center text-text-secondary">
+              Bigger site or custom app? We&apos;ll quote after your free check. Agencies get partner pricing.
+            </p>
+          </div>
+        </section>
+
+        {/* 8. FAQ */}
+        <section id="faq" aria-labelledby="faq-heading" className="section">
+          <div className="container">
+            <SectionHeading id="faq-heading" eyebrow="FAQ" title="Straight answers" />
+            <div className="mx-auto max-w-3xl divide-y divide-white/10 rounded-2xl border border-white/10 bg-[#141414]">
+              {FAQS.map((item) => (
+                <details key={item.q} className="group px-6 py-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium text-white">
+                    {item.q}
+                    <span aria-hidden="true" className="text-2xl text-[#918BFF] transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 leading-relaxed text-text-secondary">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 9. Who you'll work with */}
+        <section aria-labelledby="who-heading" className="section pt-0">
+          <div className="container">
+            <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 rounded-2xl border border-white/10 bg-[#141414] p-8 text-center md:flex-row md:text-left">
+              <div
+                aria-hidden="true"
+                className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-[#635BFF] text-3xl font-bold text-white"
+              >
+                H
+              </div>
+              <div>
+                <h2 id="who-heading" className="text-2xl font-bold text-white">
+                  You talk to the person fixing your site
                 </h2>
-                <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-                  Reach out directly — we respond within 24 hours.
+                <p className="mt-3 leading-relaxed text-text-secondary">
+                  I&apos;m Haseeb, the developer behind HUZ. I&apos;m a computer science graduate and have built websites
+                  and web apps for clients since 2023. No account managers and no handoffs: you deal with me from the
+                  first check to the last fix.
                 </p>
               </div>
-
-              <div className="flex flex-col items-start gap-3">
-                <MagneticButton id="footer-cta-btn" onClick={openDrawer}>
-                  <Mail size={16} />
-                  Initiate Build
-                  <ArrowRight size={16} />
-                </MagneticButton>
-                <a href="mailto:info@huzsolutions.com" className="text-xs hover:text-white transition-colors" style={{ color: "var(--text-muted)" }}>
-                  info@huzsolutions.com
-                </a>
-              </div>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </section>
 
-      </section>
+        {/* 10. Final call to action + form */}
+        <section id="free-check" aria-labelledby="free-check-heading" className="section bg-[#0d0d0d]">
+          <div className="container grid items-start gap-12 md:grid-cols-2">
+            <div>
+              <p className="badge mb-5">Free check</p>
+              <h2 id="free-check-heading" className="text-3xl font-bold tracking-tight text-white md:text-5xl" style={{ letterSpacing: "-0.03em" }}>
+                Find out what&apos;s broken on your site, free
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-white/80">
+                Send us your website address. Within 48 hours you&apos;ll get five real issues, explained in plain
+                English, and what it would take to fix them.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-[#111111] p-6 md:p-8">
+              <FreeCheckForm />
+            </div>
+          </div>
+        </section>
 
-      {/* ════════════════════════════════════════════════════════════════════ */}
-      {/* GLOBAL FOOTER                                                       */}
-      {/* ════════════════════════════════════════════════════════════════════ */}
+        {/* 11. Footer line */}
+        <section aria-label="Other services" className="border-t border-white/10">
+          <p className="container py-10 text-center text-white/80">
+            Need something built? HUZ also designs and builds custom web apps, AI automations and dashboards.{" "}
+            <Link href="/custom-builds" className="font-semibold text-[#918BFF] underline underline-offset-4">
+              See custom builds
+            </Link>
+          </p>
+        </section>
+      </main>
+
       <Footer />
-
-      {/* ── Contact Drawer ──────────────────────────────────────────────── */}
-      <ContactDrawer isOpen={isDrawerOpen} onClose={closeDrawer} />
     </>
   );
 }
