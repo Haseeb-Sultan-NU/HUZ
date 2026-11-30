@@ -40,6 +40,13 @@ const AGENCY_LINKS = [
   { name: "Contact", href: "#" }, // Managed by onClick handler now
 ];
 
+const ACCESSIBILITY_LINKS = [
+  { name: "Free 5-issue check", href: "/#free-check" },
+  { name: "How it works", href: "/#how-it-works" },
+  { name: "Pricing", href: "/#pricing" },
+  { name: "Case study", href: "/case-study/accessible-online-store" },
+];
+
 const COMPLIANCE_LINKS = [
   { name: "Privacy Policy", href: "/privacy" },
   { name: "Terms of Service", href: "/terms" },
@@ -64,7 +71,7 @@ export default function Footer() {
       <footer className="bg-[#0A0A0A] pt-16 pb-8 border-t border-white/10">
         <div className="container mx-auto px-4">
           {/* Main Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-12 lg:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12 lg:gap-8">
             
             {/* Column 1: Brand & Mission */}
             <div className="lg:col-span-2 flex flex-col gap-6">
@@ -82,7 +89,7 @@ export default function Footer() {
                 </span>
               </Link>
               <p className="text-white/70 text-sm leading-relaxed max-w-sm">
-                Engineered for speed, built for scale. We deliver bespoke web platforms and autonomous AI systems that eliminate technical debt.
+                We find and fix accessibility issues in your website&apos;s code, then keep it fixed every month. We also build custom web apps and AI automations.
               </p>
               <a 
                 href="mailto:info@huzsolutions.com" 
@@ -110,9 +117,21 @@ export default function Footer() {
               </div>
             </div>
 
+            {/* Column: Accessibility (main offer) */}
+            <div className="flex flex-col gap-4">
+              <h2 className="text-white font-bold text-sm tracking-wide">Accessibility</h2>
+              <ul className="flex flex-col gap-3">
+                {ACCESSIBILITY_LINKS.map((link) => (
+                  <li key={link.name}>
+                    <Link href={link.href} className="text-sm text-white/70 hover:text-white transition-colors duration-300">{link.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             {/* Column 2: Capabilities */}
             <div className="flex flex-col gap-4">
-              <h2 className="text-white font-bold text-sm tracking-wide">Services</h2>
+              <h2 className="text-white font-bold text-sm tracking-wide">Custom builds</h2>
               <ul className="flex flex-col gap-3">
                 {SERVICES_LINKS.map((link) => (
                   <li key={link.name}>

@@ -13,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
 
         {
+            url: `${baseUrl}/case-study/accessible-online-store`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.9,
+        },
+        {
             url: `${baseUrl}/custom-builds`,
             lastModified: new Date(),
             changeFrequency: 'monthly',

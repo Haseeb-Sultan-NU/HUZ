@@ -19,30 +19,32 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "HUZ Agency — Web Development & AI Automation",
+  metadataBase: new URL("https://huzsolutions.com"),
+  title: "HUZ — Website Accessibility & Custom Web Development",
   description:
-    "Stop doing manual work. HUZ engineers lightning-fast web applications and custom AI workflows that put your business operations on autopilot.",
+    "HUZ finds and fixes accessibility issues in your website's code, and builds custom web apps and AI automations. Clear prices, plain English, no overlays.",
   keywords: [
+    "website accessibility",
+    "accessibility audit",
+    "WCAG 2.2",
+    "European Accessibility Act",
     "web development",
     "AI automation",
-    "digital agency",
-    "Next.js",
-    "machine learning",
     "HUZ",
   ],
-  authors: [{ name: "HUZ Agency" }],
+  authors: [{ name: "HUZ" }],
   openGraph: {
-    title: "HUZ Agency — Web Development & AI Automation",
+    title: "HUZ — Website Accessibility & Custom Web Development",
     description:
-      "Premium digital agency specializing in modern Web Development and AI Automation.",
+      "Accessibility issues found, fixed in your code and kept fixed. Plus custom web apps and AI automation.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "HUZ Agency — Web Development & AI Automation",
+    title: "HUZ — Website Accessibility & Custom Web Development",
     description:
-      "Premium digital agency specializing in modern Web Development and AI Automation.",
+      "Accessibility issues found, fixed in your code and kept fixed. Plus custom web apps and AI automation.",
   },
   robots: {
     index: true,
